@@ -1,0 +1,31 @@
+{
+    "name": "nosim/webservices",
+    "description": "Web Services (propios y de terceros) para la plataforma de mensajeria NoSIM",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "firebase/php-jwt": "^6.10",
+        "vlucas/phpdotenv": "^5.6",
+        "kreait/firebase-php": "^6.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nosim\\Config\\": "backend/config/",
+            "Nosim\\Core\\": "backend/core/",
+            "Nosim\\Controllers\\": "backend/controllers/",
+            "Nosim\\Services\\": "backend/services/",
+            "Nosim\\Middleware\\": "backend/middleware/",
+            "Nosim\\Utils\\": "backend/utils/"
+        }
+    },
+    "config": {
+        "policy": {
+            "advisories": {
+                "ignore-id": {
+                    "PKSA-y2cr-5h3j-g3ys": "CVE-2025-45769: nuestro core/JWT.php siempre fija el algoritmo HS256 explícitamente al verificar (new Key($secret, 'HS256')), por lo que el escenario de confusión de algoritmo de este CVE no aplica a NoSIM."
+                }
+            }
+        }
+    },
+    "minimum-stability": "stable"
+}

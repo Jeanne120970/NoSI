@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NoSIM · Mensajería</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+<div id="app">
+  <div class="frame" id="frame">
+
+    <div class="auth-screen" id="authScreen">
+      <div class="auth-card">
+        <div class="auth-logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <p class="auth-title">NoSIM</p>
+        <p class="auth-sub">Mensajería sin número de celular</p>
+        <div class="auth-tabs">
+          <button class="active" id="tabLogin">Iniciar sesión</button>
+          <button id="tabReg">Crear cuenta</button>
+        </div>
+        <input class="field" id="regNombre" placeholder="Nombre" style="display:none;">
+        <input class="field" id="authEmail" placeholder="correo@ejemplo.com">
+        <input class="field" id="authPass" type="password" placeholder="Contraseña">
+        <div class="captcha-wrap">
+          <div class="g-recaptcha" data-sitekey="6LdzVmwtAAAAAPco33KyPz0Z_EC6R6fnqVRWOZmN" data-callback="onCaptchaOk" data-expired-callback="onCaptchaExpired"></div>
+        </div>
+        <button class="btn-primary" id="authSubmit" disabled>Entrar</button>
+        <div class="auth-divider">o</div>
+        <button class="btn-google" id="googleBtn" type="button">
+          <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>
+          Continuar con Google
+        </button>
+        <div class="auth-err" id="authErr"></div>
+        <div class="auth-hint">Tu identidad se verifica por correo, no por SIM. Sesión protegida con JWT (HS256).</div>
+      </div>
+    </div>
+
+    <div class="app-shell" id="appShell">
+
+      <div class="sidebar">
+        <div class="side-header">
+          <div class="me">
+            <div class="avatar" id="myAvatar"></div>
+            <div class="me-name" id="myName"></div>
+          </div>
+          <div class="head-actions">
+            <button class="icon-btn" id="shieldBtn" title="Registro de seguridad">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/></svg>
+            </button>
+            <button class="icon-btn" id="logoutBtn" title="Cerrar sesión">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <div class="search-box">
+            <svg class="svg-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="searchInput" placeholder="Buscar usuario por nombre o correo">
+          </div>
+          <div class="search-results" id="searchResults" style="display:none;"></div>
+        </div>
+
+        <div class="list" id="chatList"></div>
+      </div>
+
+      <div class="chat-side">
+        <div class="chat-placeholder" id="chatPlaceholder">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <p>Busca a alguien por su nombre o correo para empezar una conversación.</p>
+        </div>
+
+        <div id="chatActive" style="display:none;flex-direction:column;height:100%;">
+          <div class="chat-header">
+            <div class="avatar sm" id="chatAvatar"></div>
+            <div>
+              <div class="name" id="chatName"></div>
+              <div class="status" id="chatStatus">en línea</div>
+            </div>
+            <div class="spacer"></div>
+          </div>
+          <div class="chat-messages" id="chatMessages"></div>
+          <div class="composer">
+            <label class="icon-btn" title="Adjuntar archivo">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+              <input type="file" id="fileInput" style="display:none;">
+            </label>
+            <input class="field" id="msgInput" placeholder="Escribe un mensaje">
+            <button class="send-btn" id="sendBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="sec-drawer" id="secDrawer">
+          <div class="bar">
+            <span>Registro de seguridad</span>
+            <button class="icon-btn" id="secClose">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <div class="sec-log" id="secLog"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">
+      <b id="toastTitle">Notificación</b>
+      <div id="toastBody"></div>
+    </div>
+
+  </div>
+</div>
+
+<script type="module" src="js/script.js"></script>
+</body>
+</html>

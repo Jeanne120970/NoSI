@@ -1,0 +1,21 @@
+# Dependencias
+/vendor/
+composer.lock
+
+# Variables de entorno (credenciales - NUNCA subir)
+.env
+
+# Credencial de la cuenta de servicio de Firebase (clave privada real)
+backend/config/firebase-credentials.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+backend/logs/*.log
